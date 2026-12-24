@@ -1,8 +1,26 @@
-# ILOP — Intent Logistics Orders Protocol
+# Intent Logistics Orders Protocol (ILOP)
 
-**An open standard for how AI agents turn a person's intent into a completed real-world order, and prove it was done.**
+**Draft 0.2** · An AI assistant prepares a real-world order. A person reviews its contents, destination and total. How should a service handle a changed price or an uncertain delivery?
 
-ILOP sits on top of [MCP](https://modelcontextprotocol.io). MCP defines how an assistant talks to a service. ILOP defines what a trustworthy real-world order looks like once it does: quote, prepare, approve, carry out, track, prove.
+[Try the address-change exercise](REVIEW-EXAMPLE.md) · [Read the draft](SPEC.md) · [Trace each rule to its tests](docs/conformance-matrix.md)
+
+## One order, three independent questions
+
+| Question | Evidence to inspect |
+| --- | --- |
+| What did the person approve? | Exact document, address, service and total at review time. |
+| Was the person charged? | Payment status, reported separately from the job. |
+| Did the job happen? | Provider and carrier events, each with its own source. |
+
+If an order times out, look up the original order before deciding what happened. When its outcome is uncertain, pause and reconcile the record. A blind retry could duplicate a charge or mailing.
+
+## Evaluate an implementation
+
+Start with the [provider guide](docs/provider-quickstart.md). The [offline checks](conformance/) document 117 cases. See the [Piloxa mapping](docs/piloxa-reference-mapping.md) for the distinction between the draft and one implementation.
+
+The [Model Context Protocol](https://modelcontextprotocol.io) connects an assistant to a tool. ILOP describes the order and its evidence.
+
+## Reference material
 
 - **Spec:** [SPEC.md](SPEC.md) (draft v0.2) · [CHANGELOG.md](CHANGELOG.md) · [MIGRATION-v0.1-to-v0.2.md](MIGRATION-v0.1-to-v0.2.md)
 - **Schemas:** [schema/](schema/) (JSON Schema 2020-12)
@@ -23,7 +41,7 @@ ILOP sits on top of [MCP](https://modelcontextprotocol.io). MCP defines how an a
 6. Every proof says who vouches for it. Missing evidence is reported as missing.
 7. Status is never unlocked by an order number alone.
 
-## What ILOP is not
+## Scope
 
 ILOP does not define payments, identity or a registry. It works with a provider-hosted approval page (the baseline) or, optionally, a host-issued agent-payment credential.
 
