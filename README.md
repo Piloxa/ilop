@@ -4,6 +4,14 @@
 
 [Try the address-change exercise](REVIEW-EXAMPLE.md) · [Read the draft](SPEC.md) · [Trace each rule to its tests](docs/conformance-matrix.md)
 
+## Should the service submit a second order?
+
+`python3 review/example.py`
+
+A changed quote requires new review. A replay points back to an existing job. An uncertain outcome calls for reconciliation.
+
+[Reproduce the checks](review/RESULTS.md) · [GitHub runs](https://github.com/Piloxa/ilop/actions)
+
 ## One order, three independent questions
 
 | Question | Evidence to inspect |
