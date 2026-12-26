@@ -1,0 +1,36 @@
+name: Public evidence
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    name: Verify ilop before publication
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Reproduce the public example and inspect the tracked files
+        run: |
+          set -euo pipefail
+          python3 review/check.py
+          python3 review/example.py
+      - name: Audit the locked dependencies and run the offline cases
+        run: |
+          set -euo pipefail
+          npm audit --include=dev --audit-level=low
+          npm ci --ignore-scripts --no-audit
+          npm test
